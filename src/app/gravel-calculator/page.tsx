@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { AdSlot } from '@/components/common/AdSlot';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { RelatedCalculators } from '@/components/common/RelatedCalculators';
 import { GravelCalculator } from '@/components/calculators/GravelCalculator';
 import {
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 
-const canonicalPath = '/gravel-calculator/';
+const canonicalPath = '/gravel-calculator';
 
 export const metadata = buildPageMetadata(
   'Gravel Calculator — Tons, Cubic Yards & Compaction Buffer | HomeCalc Pro',
@@ -38,6 +38,11 @@ const gravelFaqs = [
     question: 'How deep should a gravel driveway be?',
     answer:
       'A new driveway typically needs 4 inches of compacted crusher run base topped with 2–3 inches of #57 crushed stone.',
+  },
+  {
+    question: 'How do I convert cubic feet of gravel into brass or metric tonnes?',
+    answer:
+      'In Indian construction, 1 brass equals 100 cubic feet (2.83 m³). Divide your total cubic feet by 100 for brass, or switch to Metric mode to read total weight directly in metric tonnes (1,000 kg).',
   },
 ];
 
@@ -107,6 +112,36 @@ export default function GravelCalculatorPage() {
           </li>
         </ul>
 
+        <h3>Metric &amp; Indian Aggregate Example (Tonnes &amp; Brass)</h3>
+        <p>
+          In Indian construction, crushed stone (20 mm / #57 aggregate) is
+          commonly ordered in <strong>brass</strong> (1 brass = 100 cu ft = 2.83
+          m³) or <strong>metric tonnes</strong>. For a{' '}
+          <strong>6 m × 3 m</strong> (18 m², ~194 sq ft) parking apron at{' '}
+          <strong>75 mm (3 in)</strong> depth with <strong>10%</strong>{' '}
+          compaction:
+        </p>
+        <ul>
+          <li>
+            <strong>Order Volume (+10%):</strong> 18 × 0.075 × 1.10 ={' '}
+            <strong>1.485 m³</strong> (52.44 cu ft ≈{' '}
+            <strong>0.52 brass</strong>)
+          </li>
+          <li>
+            <strong>Order Weight (1,600 kg/m³):</strong> 1.485 × 1.60 ={' '}
+            <strong>2.38 metric tonnes</strong>.
+          </li>
+        </ul>
+
+        <h2>Mathematical Formula</h2>
+        <div className="formula-box">
+          Order Volume (cu ft) = Area (sq ft) × (Depth (in) ÷ 12) × (1 +
+          Compaction% / 100)
+          <br />
+          Cubic Yards = Order Volume (cu ft) ÷ 27 &nbsp;|&nbsp; US Tons = (Cubic
+          Yards × Density lb/yd³) ÷ 2,000
+        </div>
+
         <h2>Aggregate Material Density Comparison</h2>
         <div className="table-wrap">
           <table className="data-table">
@@ -169,10 +204,7 @@ export default function GravelCalculatorPage() {
           ))}
         </div>
 
-        <p style={{ marginTop: '1.5rem' }}>
-          Topping adjacent garden beds with organic bark? Try our{' '}
-          <Link href="/mulch-calculator/">Mulch Calculator</Link>.
-        </p>
+        <RelatedCalculators currentPath={canonicalPath} />
       </article>
     </>
   );

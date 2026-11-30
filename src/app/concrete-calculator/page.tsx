@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { AdSlot } from '@/components/common/AdSlot';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { RelatedCalculators } from '@/components/common/RelatedCalculators';
 import { ConcreteCalculator } from '@/components/calculators/ConcreteCalculator';
 import {
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 
-const canonicalPath = '/concrete-calculator/';
+const canonicalPath = '/concrete-calculator';
 
 export const metadata = buildPageMetadata(
   'Concrete Calculator — Cubic Yards, Weight & Bag Counts | HomeCalc Pro',
@@ -118,6 +118,31 @@ export default function ConcreteCalculatorPage() {
           </li>
         </ul>
 
+        <h3>Metric &amp; Indian Construction Example (m³ &amp; Pre-Mixed Bags)</h3>
+        <p>
+          For a <strong>3 m × 3 m</strong> (approx. 10 ft × 10 ft) PCC slab at{' '}
+          <strong>100 mm (4 in)</strong> thickness with <strong>10%</strong>{' '}
+          wastage:
+        </p>
+        <ul>
+          <li>
+            <strong>Net Volume:</strong> 3 × 3 × 0.10 = <strong>0.90 m³</strong>{' '}
+            (31.78 cu ft)
+          </li>
+          <li>
+            <strong>Order Volume (+10%):</strong> 0.90 × 1.10 ={' '}
+            <strong>0.99 m³</strong> (2,376 kg at 2,400 kg/m³)
+          </li>
+          <li>
+            <strong>Pre-Mixed Bag Equivalents:</strong>{' '}
+            <strong>99 × 25 kg</strong> bags (10 L yield each) or{' '}
+            <strong>110 × 20 kg</strong> bags (9 L yield each). For site-mixed
+            M20 (1:1.5:3) concrete, 0.99 m³ wet volume corresponds to roughly{' '}
+            <strong>8 × 50 kg</strong> OPC/PPC cement bags plus sand and
+            aggregate.
+          </li>
+        </ul>
+
         <h2>Mathematical Formulas</h2>
         <div className="formula-box">
           Slab / Footing: Net ft³ = Length(ft) × Width(ft) × (Thickness(in) ÷
@@ -183,11 +208,7 @@ export default function ConcreteCalculatorPage() {
           ))}
         </div>
 
-        <p style={{ marginTop: '1.5rem' }}>
-          Setting fence posts? Try our{' '}
-          <Link href="/fencing-calculator/">Fencing Calculator</Link>, which
-          subtracts buried post volume automatically.
-        </p>
+        <RelatedCalculators currentPath={canonicalPath} />
       </article>
     </>
   );

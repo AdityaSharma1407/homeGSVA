@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { AdSlot } from '@/components/common/AdSlot';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { RelatedCalculators } from '@/components/common/RelatedCalculators';
 import { MulchCalculator } from '@/components/calculators/MulchCalculator';
 import {
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 
-const canonicalPath = '/mulch-calculator/';
+const canonicalPath = '/mulch-calculator';
 
 export const metadata = buildPageMetadata(
   'Mulch Calculator — Cubic Yards, Meters & Bag Counts | HomeCalc Pro',
@@ -38,6 +38,11 @@ const mulchFaqs = [
     question: 'Should I add a settling buffer to my mulch estimate?',
     answer:
       'Freshly shredded bark settles by 10–15% over the first few weeks of rain; adding a 5% buffer helps maintain your target depth.',
+  },
+  {
+    question: 'How do I calculate mulch in metric liters or cubic meters?',
+    answer:
+      'Switch the unit toggle to Metric to enter bed dimensions in meters and depth in centimeters. The calculator outputs cubic meters (m³) and 50 L / 75 L garden bags.',
   },
 ];
 
@@ -109,6 +114,35 @@ export default function MulchCalculatorPage() {
           </li>
         </ul>
 
+        <h3>Metric &amp; Terrace Garden Example (Liters &amp; m³)</h3>
+        <p>
+          For a <strong>5 m × 3 m</strong> (15 m², ~161 sq ft) home lawn or
+          terrace planter bed topped with <strong>5 cm (50 mm)</strong> of
+          coco-peat or bark mulch:
+        </p>
+        <ul>
+          <li>
+            <strong>Net Volume:</strong> 15 m² × 0.05 m ={' '}
+            <strong>0.75 m³</strong> (750 liters)
+          </li>
+          <li>
+            <strong>Bagged Equivalents:</strong>{' '}
+            <strong>15 × 50 L</strong> garden bags or{' '}
+            <strong>10 × 75 L</strong> bags.
+          </li>
+        </ul>
+
+        <h2>Mathematical Formula</h2>
+        <div className="formula-box">
+          Rectangular Area = Length × Width &nbsp;|&nbsp; Circular Ring = π ×
+          (Outer Radius² − Inner Radius²)
+          <br />
+          Volume (cu ft) = Area (sq ft) × (Depth (in) ÷ 12) × (1 + Waste% / 100)
+          <br />
+          Cubic Yards = Volume (cu ft) ÷ 27 &nbsp;|&nbsp; Bags = ⌈Volume (cu ft)
+          ÷ Bag Size (2 or 3 cu ft)⌉
+        </div>
+
         <h2>Mulch Coverage &amp; Bag Conversion Reference</h2>
         <div className="table-wrap">
           <table className="data-table">
@@ -166,10 +200,7 @@ export default function MulchCalculatorPage() {
           ))}
         </div>
 
-        <p style={{ marginTop: '1.5rem' }}>
-          Installing stone borders or drainage beds alongside your mulch? Check
-          our <Link href="/gravel-calculator/">Gravel Calculator</Link>.
-        </p>
+        <RelatedCalculators currentPath={canonicalPath} />
       </article>
     </>
   );

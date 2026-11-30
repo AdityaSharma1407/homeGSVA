@@ -2,7 +2,7 @@ import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
-const canonicalPath = '/terms/';
+const canonicalPath = '/terms';
 
 export const metadata = buildPageMetadata(
   'Terms of Use | HomeCalc Pro',

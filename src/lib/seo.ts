@@ -14,14 +14,20 @@ export interface HowToData {
   steps: string[];
 }
 
+function normalizeCanonicalPath(canonicalPath: string): string {
+  const trimmed = canonicalPath.trim();
+  if (!trimmed || trimmed === '/') {
+    return '/';
+  }
+  return `/${trimmed.replace(/^\/+|\/+$/g, '')}`;
+}
+
 export function buildPageMetadata(
   title: string,
   description: string,
   canonicalPath: string
 ): Metadata {
-  const normalized = canonicalPath.endsWith('/')
-    ? canonicalPath
-    : `${canonicalPath}/`;
+  const normalized = normalizeCanonicalPath(canonicalPath);
   const canonicalUrl = `${SITE_ORIGIN}${normalized}`;
 
   return {
@@ -61,9 +67,7 @@ export function buildBreadcrumbSchema(
   crumbs: Crumb[],
   canonicalPath: string
 ): Record<string, unknown> {
-  const normalized = canonicalPath.endsWith('/')
-    ? canonicalPath
-    : `${canonicalPath}/`;
+  const normalized = normalizeCanonicalPath(canonicalPath);
   const canonicalUrl = `${SITE_ORIGIN}${normalized}`;
   return {
     '@context': 'https://schema.org',
@@ -72,7 +76,9 @@ export function buildBreadcrumbSchema(
       '@type': 'ListItem',
       position: idx + 1,
       name: crumb.label,
-      item: crumb.href ? `${SITE_ORIGIN}${crumb.href}` : canonicalUrl,
+      item: crumb.href
+        ? `${SITE_ORIGIN}${normalizeCanonicalPath(crumb.href)}`
+        : canonicalUrl,
     })),
   };
 }

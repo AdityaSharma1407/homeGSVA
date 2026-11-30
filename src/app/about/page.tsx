@@ -1,8 +1,9 @@
+import Link from 'next/link';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
-const canonicalPath = '/about/';
+const canonicalPath = '/about';
 
 export const metadata = buildPageMetadata(
   'About HomeCalc Pro | GSVA Lab',
@@ -50,9 +51,14 @@ export default function AboutPage() {
         <h2>Part of the GSVA Lab Ecosystem</h2>
         <p>
           HomeCalc Pro focuses exclusively on Home, Renovation, Yard, and
-          Landscaping estimation (Paint, Concrete, Mulch, Tile, Fencing, and
-          Gravel). For general developer, document, and media utilities, visit
-          our sister suite at{' '}
+          Landscaping estimation:{' '}
+          <Link href="/paint-calculator">Paint</Link>,{' '}
+          <Link href="/concrete-calculator">Concrete</Link>,{' '}
+          <Link href="/mulch-calculator">Mulch</Link>,{' '}
+          <Link href="/tile-wastage-calculator">Tile</Link>,{' '}
+          <Link href="/fencing-calculator">Fencing</Link>, and{' '}
+          <Link href="/gravel-calculator">Gravel</Link>. For general developer,
+          document, and media utilities, visit our sister suite at{' '}
           <a href="https://tools.gsvalab.com">tools.gsvalab.com</a>.
         </p>
       </article>

@@ -3,7 +3,7 @@ import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
-const canonicalPath = '/privacy-policy/';
+const canonicalPath = '/privacy-policy';
 
 export const metadata = buildPageMetadata(
   'Privacy Policy | HomeCalc Pro',
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
         <h2>4. Contact</h2>
         <p>
           Questions about this Privacy Policy may be sent via our{' '}
-          <Link href="/contact/">Contact page</Link>.
+          <Link href="/contact">Contact page</Link>.
         </p>
       </article>
     </>

@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { AdSlot } from '@/components/common/AdSlot';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { RelatedCalculators } from '@/components/common/RelatedCalculators';
 import { FenceCalculator } from '@/components/calculators/FenceCalculator';
 import {
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 
-const canonicalPath = '/fencing-calculator/';
+const canonicalPath = '/fencing-calculator';
 
 export const metadata = buildPageMetadata(
   'Fencing Calculator — Posts, Rails, Pickets & Footing Concrete | HomeCalc Pro',
@@ -38,6 +38,11 @@ const fenceFaqs = [
     question: 'Should I pour gravel at the bottom of each fence post hole?',
     answer:
       'Yes—4 to 6 inches of crushed stone at the bottom of the hole promotes drainage away from the end grain of pressure-treated wood posts.',
+  },
+  {
+    question: 'Can I estimate fence posts and concrete in metric units?',
+    answer:
+      'Yes. Switch the calculator to Metric to enter run length in meters, post spacing in meters (e.g., 2.4 m), and post-hole footings in millimeters with 20 kg or 25 kg concrete bag counts.',
   },
 ];
 
@@ -118,6 +123,40 @@ export default function FenceCalculatorPage() {
           </li>
         </ul>
 
+        <h3>Metric &amp; Compound Boundary Example (25 kg Bags)</h3>
+        <p>
+          For a <strong>30 m</strong> straight compound fence with{' '}
+          <strong>2.5 m</strong> post spacing and{' '}
+          <strong>300 mm × 600 mm</strong> cylindrical footings around 90×90 mm
+          posts (10% concrete waste):
+        </p>
+        <ul>
+          <li>
+            <strong>Sections &amp; Posts:</strong> ⌈30 ÷ 2.5⌉ ={' '}
+            <strong>12 sections</strong> → <strong>13 posts</strong>
+          </li>
+          <li>
+            <strong>Net Concrete per Post:</strong> π × 0.15² × 0.60 − (0.09 ×
+            0.09 × 0.60) = <strong>0.0376 m³</strong>
+          </li>
+          <li>
+            <strong>Total Concrete (+10%):</strong> 0.0376 × 13 × 1.10 ={' '}
+            <strong>0.537 m³</strong> → <strong>54 × 25 kg</strong> pre-mixed
+            bags (10 L yield each).
+          </li>
+        </ul>
+
+        <h2>Mathematical Formula</h2>
+        <div className="formula-box">
+          Sections = ⌈(Total Run − Gate Widths) ÷ Post Spacing⌉
+          <br />
+          Posts = Sections + 1 (Straight Run) &nbsp;|&nbsp; Sections (Closed
+          Loop)
+          <br />
+          Net Concrete/Post = π × (Hole Diameter ÷ 2)² × Hole Depth − (Post
+          Width × Post Depth × Hole Depth)
+        </div>
+
         <h2>Recommended Post Burial Depth by Fence Height</h2>
         <div className="table-wrap">
           <table className="data-table">
@@ -169,11 +208,7 @@ export default function FenceCalculatorPage() {
           ))}
         </div>
 
-        <p style={{ marginTop: '1.5rem' }}>
-          Need crushed stone for post-hole drainage or a concrete pad? Visit our{' '}
-          <Link href="/gravel-calculator/">Gravel Calculator</Link> or{' '}
-          <Link href="/concrete-calculator/">Concrete Calculator</Link>.
-        </p>
+        <RelatedCalculators currentPath={canonicalPath} />
       </article>
     </>
   );

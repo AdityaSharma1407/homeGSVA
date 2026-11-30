@@ -2,7 +2,7 @@ import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
-const canonicalPath = '/contact/';
+const canonicalPath = '/contact';
 
 export const metadata = buildPageMetadata(
   'Contact Us | HomeCalc Pro',
@@ -44,7 +44,7 @@ export default function ContactPage() {
         <h2>What to Include in Bug Reports</h2>
         <ul>
           <li>
-            The calculator URL (e.g., <code>/fencing-calculator/</code>)
+            The calculator URL (e.g., <code>/fencing-calculator</code>)
           </li>
           <li>Whether you were using US Imperial or Metric units</li>
           <li>The exact input dimensions and expected vs. observed result</li>

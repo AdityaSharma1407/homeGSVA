@@ -13,37 +13,37 @@ const tools = [
   {
     tag: 'Interior & Exterior',
     title: 'Paint Calculator',
-    href: '/paint-calculator/',
+    href: '/paint-calculator',
     desc: 'Estimate gallons or liters with door/window deductions, ceiling & trim options, surface texture multipliers, and quart-vs-gallon container optimization.',
   },
   {
     tag: 'Slabs, Piers & Steps',
     title: 'Concrete Calculator',
-    href: '/concrete-calculator/',
+    href: '/concrete-calculator',
     desc: 'Calculate cubic yards, cubic meters, weight, and 40/60/80 lb or 20/25 kg bag counts for slabs, footings, cylindrical columns, and stairs.',
   },
   {
     tag: 'Yard & Landscaping',
     title: 'Mulch Calculator',
-    href: '/mulch-calculator/',
+    href: '/mulch-calculator',
     desc: 'Convert rectangular beds, circular tree rings, or direct areas into bulk cubic yards and 2 cu ft / 3 cu ft retail bags.',
   },
   {
     tag: 'Flooring & Backsplash',
     title: 'Tile Wastage Calculator',
-    href: '/tile-wastage-calculator/',
+    href: '/tile-wastage-calculator',
     desc: 'Account for grout joints, straight/offset/diagonal layout waste, boxes needed, grout weight, and centered edge-cut checks.',
   },
   {
     tag: 'Perimeter & Footings',
     title: 'Fencing Calculator',
-    href: '/fencing-calculator/',
+    href: '/fencing-calculator',
     desc: 'Size posts, rails, pickets, gate deductions, and underground post-hole concrete bags in one unified bill of materials.',
   },
   {
     tag: 'Driveways & Drainage',
     title: 'Gravel Calculator',
-    href: '/gravel-calculator/',
+    href: '/gravel-calculator',
     desc: 'Estimate US tons, metric tonnes, cubic yards, and compaction buffers across #57 crushed stone, pea gravel, crusher run, and river rock.',
   },
 ];

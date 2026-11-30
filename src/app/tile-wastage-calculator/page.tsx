@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { AdSlot } from '@/components/common/AdSlot';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { RelatedCalculators } from '@/components/common/RelatedCalculators';
 import { TileCalculator } from '@/components/calculators/TileCalculator';
 import {
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 
-const canonicalPath = '/tile-wastage-calculator/';
+const canonicalPath = '/tile-wastage-calculator';
 
 export const metadata = buildPageMetadata(
   'Tile Wastage Calculator — Boxes, Grout & Edge-Cut Checker | HomeCalc Pro',
@@ -38,6 +38,11 @@ const tileFaqs = [
     question: 'How accurate is the grout weight estimate?',
     answer:
       'It uses the industry standard joint-volume formula assuming 1.9 kg/L cementitious grout density and includes your waste factor for float-bucket loss.',
+  },
+  {
+    question: 'How many 600×600 mm (2×2 ft) vitrified tiles do I need for a 100 sq ft room?',
+    answer:
+      'One 600×600 mm (2×2 ft) tile covers roughly 4 sq ft (0.36 m²). For 100 sq ft with 10% straight-grid wastage, you need 28 tiles (7 boxes at 4 tiles per box).',
   },
 ];
 
@@ -111,6 +116,37 @@ export default function TileCalculatorPage() {
           </li>
         </ul>
 
+        <h3>Indian Home Flooring Example (600×600 mm Vitrified Tiles)</h3>
+        <p>
+          In Indian homes, <strong>600×600 mm (2 ft × 2 ft)</strong> vitrified
+          floor tiles are commonly packed at <strong>4 tiles per box</strong>{' '}
+          (1.44 m² / 15.50 sq ft per box). For a{' '}
+          <strong>12 ft × 10 ft</strong> (120 sq ft / 11.15 m²) bedroom with a{' '}
+          <strong>2 mm</strong> spacer joint and <strong>10%</strong> wastage:
+        </p>
+        <ul>
+          <li>
+            <strong>Base Tiles:</strong> 11.15 ÷ (0.602 × 0.602) ={' '}
+            <strong>30.77 tiles</strong>
+          </li>
+          <li>
+            <strong>With 10% Waste:</strong> ⌈30.77 × 1.10⌉ ={' '}
+            <strong>34 tiles</strong> → Buy <strong>9 boxes</strong> (36 tiles,
+            leaving 2 spare tiles for future plumbing repairs).
+          </li>
+        </ul>
+
+        <h2>Mathematical Formula</h2>
+        <div className="formula-box">
+          Effective Tile Area = (Tile Length + Grout Gap) × (Tile Width + Grout
+          Gap)
+          <br />
+          Tiles Needed = ⌈(Net Area ÷ Effective Tile Area) × (1 + Waste% /
+          100)⌉
+          <br />
+          Boxes Needed = ⌈Tiles Needed ÷ Tiles per Box⌉
+        </div>
+
         <h2>Tile Layout Pattern Waste Guide</h2>
         <div className="table-wrap">
           <table className="data-table">
@@ -159,10 +195,7 @@ export default function TileCalculatorPage() {
           ))}
         </div>
 
-        <p style={{ marginTop: '1.5rem' }}>
-          Finishing the room walls as well? Estimate your paint with our{' '}
-          <Link href="/paint-calculator/">Paint Calculator</Link>.
-        </p>
+        <RelatedCalculators currentPath={canonicalPath} />
       </article>
     </>
   );

@@ -1,8 +1,9 @@
+import Link from 'next/link';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
-const canonicalPath = '/methodology/';
+const canonicalPath = '/methodology';
 
 export const metadata = buildPageMetadata(
   'Calculation Methodology & Assumptions | HomeCalc Pro',
@@ -41,34 +42,49 @@ export default function MethodologyPage() {
         <h2>2. Standard Retail &amp; Industry Yield Assumptions</h2>
         <ul>
           <li>
-            <strong>Paint:</strong> 350 sq ft/gal (10 m²/L) default topcoat
-            coverage; 250 sq ft/gal (7 m²/L) primer; 21 sq ft standard door
-            (3×7 ft) and 15 sq ft standard window (3×5 ft).
+            <strong>
+              <Link href="/paint-calculator">Paint</Link>:
+            </strong>{' '}
+            350 sq ft/gal (10 m²/L) default topcoat coverage; 250 sq ft/gal (7
+            m²/L) primer; 21 sq ft standard door (3×7 ft) and 15 sq ft standard
+            window (3×5 ft).
           </li>
           <li>
-            <strong>Concrete:</strong> Quikrete No. 1101 pre-mixed bag yields:
-            0.30 cu ft per 40 lb bag, 0.45 cu ft per 60 lb bag, and 0.60 cu ft
-            per 80 lb bag; normal-weight concrete density 150 lb/cu ft (2,400
-            kg/m³).
+            <strong>
+              <Link href="/concrete-calculator">Concrete</Link>:
+            </strong>{' '}
+            Quikrete No. 1101 pre-mixed bag yields: 0.30 cu ft per 40 lb bag,
+            0.45 cu ft per 60 lb bag, and 0.60 cu ft per 80 lb bag; normal-weight
+            concrete density 150 lb/cu ft (2,400 kg/m³).
           </li>
           <li>
-            <strong>Mulch:</strong> 27 cu ft per cubic yard; standard retail
-            bags evaluated at 2 cu ft and 3 cu ft (or 50 L and 75 L in Metric).
+            <strong>
+              <Link href="/mulch-calculator">Mulch</Link>:
+            </strong>{' '}
+            27 cu ft per cubic yard; standard retail bags evaluated at 2 cu ft
+            and 3 cu ft (or 50 L and 75 L in Metric).
           </li>
           <li>
-            <strong>Tile &amp; Grout:</strong> Effective tile pitch equals{' '}
-            <code>(L + gap) × (W + gap)</code>. Grout weight uses standard
-            cementitious grout density of 1.9 kg/L.
+            <strong>
+              <Link href="/tile-wastage-calculator">Tile &amp; Grout</Link>:
+            </strong>{' '}
+            Effective tile pitch equals <code>(L + gap) × (W + gap)</code>.
+            Grout weight uses standard cementitious grout density of 1.9 kg/L.
           </li>
           <li>
-            <strong>Fencing:</strong> Actual planed lumber dimensions (3.5×3.5
-            in for 4×4 posts, 5.5 in for 1×6 pickets) and subtracts buried post
-            volume from cylindrical hole volume before applying concrete waste.
+            <strong>
+              <Link href="/fencing-calculator">Fencing</Link>:
+            </strong>{' '}
+            Actual planed lumber dimensions (3.5×3.5 in for 4×4 posts, 5.5 in
+            for 1×6 pickets) and subtracts buried post volume from cylindrical
+            hole volume before applying concrete waste.
           </li>
           <li>
-            <strong>Gravel:</strong> Bulk aggregate densities range from 2,403
-            lb/cu yd (river rock) to 2,970 lb/cu yd (compacted crusher run),
-            with 2,000 lb per US ton.
+            <strong>
+              <Link href="/gravel-calculator">Gravel</Link>:
+            </strong>{' '}
+            Bulk aggregate densities range from 2,403 lb/cu yd (river rock) to
+            2,970 lb/cu yd (compacted crusher run), with 2,000 lb per US ton.
           </li>
         </ul>
 

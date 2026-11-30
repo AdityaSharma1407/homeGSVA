@@ -24,9 +24,9 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({ items }) => {
   return (
     <section className="print-only-sheet" aria-label="Printable Shopping Checklist">
       <div className="print-header">
-        <h1 style={{ margin: 0, fontSize: '18pt' }}>
+        <p style={{ margin: 0, fontSize: '18pt', fontWeight: 700 }}>
           HomeCalc Pro — Hardware Store Shopping Checklist
-        </h1>
+        </p>
         <p style={{ margin: '4pt 0 0', fontSize: '10pt', color: '#444' }}>
           Generated from https://home.gsvalab.com
           {dateLabel ? ` · ${dateLabel}` : ''}

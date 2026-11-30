@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { AdSlot } from '@/components/common/AdSlot';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { RelatedCalculators } from '@/components/common/RelatedCalculators';
 import { PaintCalculator } from '@/components/calculators/PaintCalculator';
 import {
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 
-const canonicalPath = '/paint-calculator/';
+const canonicalPath = '/paint-calculator';
 
 export const metadata = buildPageMetadata(
   'Paint Calculator — Gallons, Liters & Container Optimizer | HomeCalc Pro',
@@ -131,6 +131,28 @@ export default function PaintCalculatorPage() {
           </li>
         </ul>
 
+        <h3>Metric &amp; Indian Home Example (Liters)</h3>
+        <p>
+          In India, interior emulsion paint is sold in{' '}
+          <strong>1 L, 4 L, 10 L, and 20 L buckets</strong>, while room
+          dimensions are commonly measured in feet (e.g.,{' '}
+          <strong>12 ft × 10 ft × 9 ft</strong> ceiling = 396 sq ft gross, or
+          ~345 sq ft = <strong>32.05 m²</strong> net after 1 door and 2
+          windows). At <strong>10 m²/L</strong> per coat for{' '}
+          <strong>2 coats</strong> with <strong>5%</strong> waste:
+        </p>
+        <ul>
+          <li>
+            <strong>Effective Area:</strong> 32.05 × 2 × 1.05 ={' '}
+            <strong>67.31 m²</strong>
+          </li>
+          <li>
+            <strong>Paint Needed:</strong> 67.31 ÷ 10 ={' '}
+            <strong>6.73 liters</strong> → Buy{' '}
+            <strong>2 × 4-liter buckets</strong> (or 1 × 4 L + 3 × 1 L tins).
+          </li>
+        </ul>
+
         <h2>Mathematical Formula</h2>
         <div className="formula-box">
           Net Area = max(0, Gross Wall Area − Openings) + Ceiling + Trim
@@ -192,11 +214,7 @@ export default function PaintCalculatorPage() {
           ))}
         </div>
 
-        <p style={{ marginTop: '1.5rem' }}>
-          Planning a full interior refresh? Pair this with our{' '}
-          <Link href="/tile-wastage-calculator/">Tile Wastage Calculator</Link>{' '}
-          for bathroom or kitchen floors.
-        </p>
+        <RelatedCalculators currentPath={canonicalPath} />
       </article>
     </>
   );

@@ -47,12 +47,12 @@ const websiteSchema = {
 };
 
 const footerTools = [
-  { label: 'Paint', href: '/paint-calculator/' },
-  { label: 'Concrete', href: '/concrete-calculator/' },
-  { label: 'Mulch', href: '/mulch-calculator/' },
-  { label: 'Tile', href: '/tile-wastage-calculator/' },
-  { label: 'Fencing', href: '/fencing-calculator/' },
-  { label: 'Gravel', href: '/gravel-calculator/' },
+  { label: 'Paint', href: '/paint-calculator' },
+  { label: 'Concrete', href: '/concrete-calculator' },
+  { label: 'Mulch', href: '/mulch-calculator' },
+  { label: 'Tile', href: '/tile-wastage-calculator' },
+  { label: 'Fencing', href: '/fencing-calculator' },
+  { label: 'Gravel', href: '/gravel-calculator' },
 ];
 
 export default function RootLayout({
@@ -110,19 +110,19 @@ export default function RootLayout({
                 <h3>Methodology &amp; Trust</h3>
                 <ul>
                   <li>
-                    <Link href="/about/">About HomeCalc Pro</Link>
+                    <Link href="/about">About HomeCalc Pro</Link>
                   </li>
                   <li>
-                    <Link href="/methodology/">Calculation Methodology</Link>
+                    <Link href="/methodology">Calculation Methodology</Link>
                   </li>
                   <li>
-                    <Link href="/privacy-policy/">Privacy Policy</Link>
+                    <Link href="/privacy-policy">Privacy Policy</Link>
                   </li>
                   <li>
-                    <Link href="/terms/">Terms of Use</Link>
+                    <Link href="/terms">Terms of Use</Link>
                   </li>
                   <li>
-                    <Link href="/contact/">Contact Us</Link>
+                    <Link href="/contact">Contact Us</Link>
                   </li>
                 </ul>
               </div>
