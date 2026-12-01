@@ -8,6 +8,7 @@ import {
   buildFaqSchema,
   buildHowToSchema,
   buildPageMetadata,
+  buildSoftwareApplicationSchema,
 } from '@/lib/seo';
 
 const canonicalPath = '/fencing-calculator';
@@ -64,6 +65,20 @@ export default function FenceCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, canonicalPath)} />
       <JsonLd data={buildFaqSchema(fenceFaqs)} />
       <JsonLd data={buildHowToSchema(fenceHowTo)} />
+      <JsonLd
+        data={buildSoftwareApplicationSchema({
+          name: 'HomeCalc Pro Fencing Calculator',
+          description:
+            'Zero-server fencing bill of materials calculator for posts, rails, nominal-adjusted pickets, gate deductions, and post-hole concrete bags.',
+          canonicalPath,
+          featureList: [
+            'Straight run and closed-loop post counting',
+            'Nominal-adjusted 1x6 picket width (5.5 in) and gate deductions',
+            'Cylindrical post-hole concrete minus buried post volume',
+            'US Imperial and Metric unit switching',
+          ],
+        })}
+      />
 
       <Breadcrumb items={breadcrumbs} />
 

@@ -8,6 +8,7 @@ import {
   buildFaqSchema,
   buildHowToSchema,
   buildPageMetadata,
+  buildSoftwareApplicationSchema,
 } from '@/lib/seo';
 
 const canonicalPath = '/concrete-calculator';
@@ -63,6 +64,20 @@ export default function ConcreteCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, canonicalPath)} />
       <JsonLd data={buildFaqSchema(concreteFaqs)} />
       <JsonLd data={buildHowToSchema(concreteHowTo)} />
+      <JsonLd
+        data={buildSoftwareApplicationSchema({
+          name: 'HomeCalc Pro Concrete Calculator',
+          description:
+            'Zero-server concrete volume, weight, and 40/60/80 lb or 20/25 kg pre-mixed bag calculator for slabs, footings, columns, and steps.',
+          canonicalPath,
+          featureList: [
+            'US Imperial and Metric unit switching',
+            'Slab, footing, cylindrical column, and step modes',
+            '40 lb, 60 lb, 80 lb, 20 kg, and 25 kg bag yield calculations',
+            'Multi-zone Project Bag localStorage persistence',
+          ],
+        })}
+      />
 
       <Breadcrumb items={breadcrumbs} />
 

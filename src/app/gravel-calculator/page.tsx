@@ -8,6 +8,7 @@ import {
   buildFaqSchema,
   buildHowToSchema,
   buildPageMetadata,
+  buildSoftwareApplicationSchema,
 } from '@/lib/seo';
 
 const canonicalPath = '/gravel-calculator';
@@ -63,6 +64,20 @@ export default function GravelCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, canonicalPath)} />
       <JsonLd data={buildFaqSchema(gravelFaqs)} />
       <JsonLd data={buildHowToSchema(gravelHowTo)} />
+      <JsonLd
+        data={buildSoftwareApplicationSchema({
+          name: 'HomeCalc Pro Gravel Calculator',
+          description:
+            'Zero-server gravel and crushed stone estimator for US tons, metric tonnes, cubic yards, and compaction buffers.',
+          canonicalPath,
+          featureList: [
+            'US Imperial (tons, cubic yards) and Metric (tonnes, m³) support',
+            'Densities for #57 crushed stone, pea gravel, crusher run, and river rock',
+            'Configurable compaction buffer',
+            'Multi-zone Project Bag aggregation',
+          ],
+        })}
+      />
 
       <Breadcrumb items={breadcrumbs} />
 

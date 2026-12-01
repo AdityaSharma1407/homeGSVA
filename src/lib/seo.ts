@@ -14,6 +14,14 @@ export interface HowToData {
   steps: string[];
 }
 
+export interface SoftwareApplicationData {
+  name: string;
+  description: string;
+  canonicalPath: string;
+  applicationCategory?: string;
+  featureList?: string[];
+}
+
 function normalizeCanonicalPath(canonicalPath: string): string {
   const trimmed = canonicalPath.trim();
   if (!trimmed || trimmed === '/') {
@@ -109,5 +117,33 @@ export function buildHowToSchema(howTo: HowToData): Record<string, unknown> {
       position: idx + 1,
       text,
     })),
+  };
+}
+
+export function buildSoftwareApplicationSchema(
+  app: SoftwareApplicationData
+): Record<string, unknown> {
+  const normalized = normalizeCanonicalPath(app.canonicalPath);
+  const url = `${SITE_ORIGIN}${normalized}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    description: app.description,
+    url,
+    applicationCategory: app.applicationCategory ?? 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'GSVA Lab',
+      url: 'https://gsvalab.com',
+    },
+    ...(app.featureList ? { featureList: app.featureList } : {}),
   };
 }

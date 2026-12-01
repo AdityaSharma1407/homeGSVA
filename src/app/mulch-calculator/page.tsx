@@ -8,6 +8,7 @@ import {
   buildFaqSchema,
   buildHowToSchema,
   buildPageMetadata,
+  buildSoftwareApplicationSchema,
 } from '@/lib/seo';
 
 const canonicalPath = '/mulch-calculator';
@@ -63,6 +64,20 @@ export default function MulchCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, canonicalPath)} />
       <JsonLd data={buildFaqSchema(mulchFaqs)} />
       <JsonLd data={buildHowToSchema(mulchHowTo)} />
+      <JsonLd
+        data={buildSoftwareApplicationSchema({
+          name: 'HomeCalc Pro Mulch Calculator',
+          description:
+            'Zero-server mulch volume calculator for bulk cubic yards, cubic meters, and 2 cu ft / 3 cu ft or 50 L / 75 L retail bags.',
+          canonicalPath,
+          featureList: [
+            'Rectangular bed, circular tree ring, and direct area modes',
+            'Bulk cubic yards/meters and retail bag counts',
+            'US Imperial and Metric unit switching',
+            'Multi-zone Project Bag aggregation',
+          ],
+        })}
+      />
 
       <Breadcrumb items={breadcrumbs} />
 

@@ -8,6 +8,7 @@ import {
   buildFaqSchema,
   buildHowToSchema,
   buildPageMetadata,
+  buildSoftwareApplicationSchema,
 } from '@/lib/seo';
 
 const canonicalPath = '/tile-wastage-calculator';
@@ -63,6 +64,20 @@ export default function TileCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, canonicalPath)} />
       <JsonLd data={buildFaqSchema(tileFaqs)} />
       <JsonLd data={buildHowToSchema(tileHowTo)} />
+      <JsonLd
+        data={buildSoftwareApplicationSchema({
+          name: 'HomeCalc Pro Tile Wastage Calculator',
+          description:
+            'Zero-server floor and wall tile calculator with grout-joint pitch, straight/offset/diagonal layout waste, grout weight, and centered edge-cut checks.',
+          canonicalPath,
+          featureList: [
+            'Effective tile pitch with grout joint spacing',
+            '10% straight, 15% running-bond, and 20% diagonal waste presets',
+            'Cementitious grout weight estimation (1.9 kg/L)',
+            'Centered layout edge-cut sliver check',
+          ],
+        })}
+      />
 
       <Breadcrumb items={breadcrumbs} />
 

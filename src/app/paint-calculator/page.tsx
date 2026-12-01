@@ -8,6 +8,7 @@ import {
   buildFaqSchema,
   buildHowToSchema,
   buildPageMetadata,
+  buildSoftwareApplicationSchema,
 } from '@/lib/seo';
 
 const canonicalPath = '/paint-calculator';
@@ -69,6 +70,20 @@ export default function PaintCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, canonicalPath)} />
       <JsonLd data={buildFaqSchema(paintFaqs)} />
       <JsonLd data={buildHowToSchema(paintHowTo)} />
+      <JsonLd
+        data={buildSoftwareApplicationSchema({
+          name: 'HomeCalc Pro Paint Calculator',
+          description:
+            'Zero-server interior and exterior paint estimator with door/window deductions, surface porosity multipliers, and gallon-vs-quart optimization.',
+          canonicalPath,
+          featureList: [
+            'US Imperial (gallons/quarts) and Metric (liters/tins) support',
+            'Automatic door (21 sq ft) and window (15 sq ft) deductions',
+            'Ceiling, trim, primer, and surface texture multipliers',
+            'Multi-zone Project Bag aggregation',
+          ],
+        })}
+      />
 
       <Breadcrumb items={breadcrumbs} />
 
